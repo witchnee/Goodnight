@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Good Night 💫</title>
+<style>
+    body {
+        font-family: "Comic Sans MS", sans-serif;
+        background: linear-gradient(180deg, #ffe4f0, #e0f0ff);
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+    }
+    h1 {
+        color: #ff6fae;
+    }
+    textarea {
+        width: 90%;
+        max-width: 400px;
+        height: 80px;
+        border-radius: 15px;
+        border: 1px solid #ffc0d9;
+        padding: 10px;
+        font-size: 14px;
+    }
+    button {
+        margin-top: 10px;
+        padding: 10px 20px;
+        border-radius: 20px;
+        border: none;
+        background-color: #ff9acb;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #ff6fae;
+    }
+    .log {
+        margin-top: 20px;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: left;
+    }
+    .card {
+        background: white;
+        border-radius: 15px;
+        padding: 10px;
+        margin-bottom: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .time {
+        font-size: 12px;
+        color: gray;
+    }
+</style>
+</head>
+<body>
+
+<h1>🌙 บอกฝันดี</h1>
+<p>พิมพ์ข้อความแล้วกดส่ง 💕</p>
+
+<textarea id="message" placeholder="ฝันดีนะ วันนี้เหนื่อยไหม..."></textarea><br>
+<button onclick="sendMessage()">ส่งฝันดี 🌙</button>
+
+<div class="log" id="log"></div>
+
+<script>
+    let messages = JSON.parse(localStorage.getItem("goodnight")) || [];
+
+    function sendMessage() {
+        const text = document.getElementById("message").value;
+        if (text.trim() === "") return;
+
+        const now = new Date();
+        const entry = {
+            text: text,
+            time: now.toLocaleString("th-TH")
+        };
+
+        messages.unshift(entry);
+        localStorage.setItem("goodnight", JSON.stringify(messages));
+        document.getElementById("message").value = "";
+        render();
+    }
+
+    function render() {
+        const log = document.getElementById("log");
+        log.innerHTML = "";
+        messages.forEach(m => {
+            log.innerHTML += `
+                <div class="card">
+                    💌 ${m.text}
+                    <div class="time">⏰ ${m.time}</div>
+                </div>
+            `;
+        });
+    }
+
+    render();
+</script>
+
+</body>
+</html>
